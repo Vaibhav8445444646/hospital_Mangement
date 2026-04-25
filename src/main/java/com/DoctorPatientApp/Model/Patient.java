@@ -1,6 +1,7 @@
 package com.DoctorPatientApp.Model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,9 +19,11 @@ public class Patient {
 
     private String name;
 
-    private boolean isApproved;
+    @Enumerated(EnumType.STRING)
+    private AppointmentStatus appointmentStatus = AppointmentStatus.NO_APPOINTMENT;
 
     @ManyToOne()
     @JoinColumn(name="doctor_Id")
+    @JsonBackReference
     private Doctor doctor;
 }
